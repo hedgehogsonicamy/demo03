@@ -337,6 +337,29 @@ img {
   vertical-align: middle;
 }
 
+.btn-more,
+.btn-primary {
+  gap: 14px;
+  padding-right: 30px;
+}
+.btn-more::after,
+.btn-primary::after {
+  content: "";
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.3s var(--ease);
+}
+@media (any-hover: hover) {
+  .btn-more:hover::after,
+  .btn-primary:hover::after {
+    transform: translateX(3px) rotate(45deg);
+  }
+}
+
 @media (max-width: 767px) {
   .btn-wrap {
     margin-top: 36px;
@@ -697,6 +720,8 @@ Header
 
 .h-tel {
   display: flex;
+  flex-shrink: 0;
+  white-space: nowrap;
   flex-direction: column;
   justify-content: center;
   min-width: 165px;
@@ -722,6 +747,7 @@ Header
 
 .h-web {
   display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
   width: 127px;
@@ -749,6 +775,25 @@ Header
   display: none;
 }
 
+.h-web {
+  gap: 8px;
+}
+.h-web::after {
+  content: "";
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.3s var(--ease);
+}
+@media (any-hover: hover) {
+  .h-web:hover::after {
+    transform: translateX(3px) rotate(45deg);
+  }
+}
+
 @media (max-width: 1240px) {
   .h-inner {
     padding: 0 32px;
@@ -761,7 +806,7 @@ Header
     gap: 20px;
   }
 }
-@media (max-width: 1080px) {
+@media (max-width: 1180px) {
   .gnavi {
     display: none;
   }
@@ -772,7 +817,7 @@ Header
     display: block;
   }
 }
-@media (max-width: 1080px) {
+@media (max-width: 1180px) {
   .sp-menu-btn {
     position: relative;
     flex-direction: column;
@@ -902,9 +947,15 @@ Header
     display: none;
   }
   .h-web {
-    width: 78px;
+    gap: 5px;
+    width: 80px;
     height: 40px;
     font-size: 0.75rem;
+  }
+  .h-web::after {
+    width: 5px;
+    height: 5px;
+    border-width: 1.5px;
   }
   .sp-menu-btn {
     width: 40px;
@@ -913,14 +964,36 @@ Header
   }
 }
 @media (max-width: 359px) {
+  .h-inner {
+    gap: 4px;
+    padding: 0 10px;
+  }
+  .h-logo a {
+    gap: 6px;
+  }
+  .h-logo-mark {
+    width: 30px;
+    height: 30px;
+  }
   .h-logo-sub {
     display: none;
   }
   .h-logo-name {
-    font-size: 0.8125rem;
+    font-size: 0.75rem;
+    letter-spacing: 0;
+  }
+  .h-right,
+  .h-utility-btns {
+    gap: 4px;
   }
   .h-web {
-    width: 68px;
+    gap: 4px;
+    width: 66px;
+    font-size: 0.6875rem;
+  }
+  .sp-menu-btn {
+    width: 38px;
+    height: 38px;
   }
 }
 /*-----------------------------------------------------------
@@ -1061,6 +1134,44 @@ Footer
   text-align: center;
 }
 
+.btn-cta-tel,
+.btn-cta-web {
+  position: relative;
+}
+.btn-cta-tel::after,
+.btn-cta-web::after {
+  content: "";
+  flex-shrink: 0;
+  width: 9px;
+  height: 9px;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.3s var(--ease);
+  position: absolute;
+  top: 50%;
+  right: 26px;
+  margin-top: -5px;
+}
+
+.btn-cta-web {
+  padding-right: 56px;
+}
+@media (any-hover: hover) {
+  .btn-cta-web:hover::after {
+    transform: translateX(3px) rotate(45deg);
+  }
+}
+
+.btn-cta-tel::after {
+  color: var(--color_primary);
+}
+
+@media (min-width: 768px) {
+  .btn-cta-tel::after {
+    content: none;
+  }
+}
 @media (max-width: 1080px) {
   .cta-inner {
     flex-direction: column;
@@ -1088,7 +1199,7 @@ Footer
   .btn-cta-web {
     min-width: 0;
     min-height: 84px;
-    padding: 10px 34px;
+    padding: 10px 56px 10px 34px;
   }
   .footer {
     padding: 64px 0 36px;
