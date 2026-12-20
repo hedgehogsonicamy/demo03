@@ -1,0 +1,120 @@
+@use "../foundation/variables" as *;
+
+/*-----------------------------------------------------------
+下層ページ見出し
+-----------------------------------------------------------*/
+
+.page-head {
+  padding: 52px 0 64px;
+  background-color: var(--color_primary_light);
+}
+
+.breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  font-size: rem(13);
+  letter-spacing: 0;
+  line-height: 1.6;
+  color: var(--color_text_sub);
+
+  & li + li::before {
+    content: "›";
+    margin: 0 12px;
+    color: var(--color_text_sub);
+  }
+
+  & a {
+    color: var(--color_primary);
+    text-decoration: underline;
+    text-underline-offset: .2em;
+
+    @media (any-hover: hover) {
+      &:hover {
+        text-decoration: none;
+      }
+    }
+  }
+}
+
+.page-head-ttl {
+  margin-top: 36px;
+}
+
+.page-head-en {
+  color: var(--color_primary);
+  font-size: rem(13);
+  font-weight: 700;
+  letter-spacing: .3em;
+  line-height: 1.6;
+}
+
+.page-head-main {
+  margin-top: 10px;
+  font-size: rem(44);
+  line-height: 1.4;
+}
+
+.page-head-anchors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 36px;
+
+  & a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 110px;
+    height: 48px;
+    padding: 0 24px;
+    border-radius: 999px;
+    background-color: var(--color_white);
+    font-size: rem(15);
+    transition: background-color .3s, color .3s;
+
+    @media (any-hover: hover) {
+      &:hover {
+        background-color: var(--color_primary);
+        color: var(--color_white);
+      }
+    }
+  }
+}
+
+@media (max-width: $sp) {
+  .page-head {
+    padding: 40px 0 44px;
+  }
+
+  .breadcrumb ol {
+    font-size: rem(12);
+
+    & li + li::before {
+      margin: 0 10px;
+    }
+  }
+
+  .page-head-ttl {
+    margin-top: 40px;
+  }
+
+  .page-head-en {
+    font-size: rem(12);
+  }
+
+  .page-head-main {
+    margin-top: 6px;
+    font-size: rem(30);
+  }
+
+  .page-head-anchors {
+    margin-top: 30px;
+
+    & a {
+      height: 46px;
+      padding: 0 20px;
+      font-size: rem(14);
+    }
+  }
+}

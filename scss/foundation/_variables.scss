@@ -1,0 +1,78 @@
+@use "sass:math";
+
+// ====================================================
+// 【rem関数】
+// ====================================================
+// 使い方：rem(16) → 1rem, rem(14) → 0.875rem
+
+$baseFontSize: 16;
+@function rem($pixels) {
+  @return math.div($pixels, $baseFontSize) * 1rem;
+}
+
+// ====================================================
+// ブレイクポイント
+// ====================================================
+// PCカンプ 1440px / SPカンプ 375px（いずれも等倍）。768px 未満を SP とする。
+
+$tab: 1024px;
+$sp: 767px;
+
+/* ====================================================
+【色設定】
+==================================================== */
+// カンプ画像のピクセル値から採取
+
+:root {
+  --color_base: #fbf9f4; // 生成り（ページ背景）
+  --color_text: #33302b; // 見出し・本文
+  --color_text_sub: #5d5a53; // 説明文
+  --color_link: #2e7d6b;
+  --color_border: #e3ded2;
+  --color_primary: #2e7d6b; // メイングリーン
+  --color_primary_dark: #21453e; // フッター
+  --color_primary_light: #e9f2ed; // 淡グリーン背景
+  --color_secondary: #fbeed2; // ベージュ
+  --color_accent: #a9761f; // ゴールド（番号・STEP）
+  --color_white: #fff;
+  --color_black: #33302b;
+  --color_gray: #e3ded2;
+  --color_gray_light: #f6f6f6;
+  --color_gray_dark: #777;
+  --color_closed: #8e8ea8; // 休診の斜線
+}
+
+/* ====================================================
+【アニメーション】
+==================================================== */
+:root {
+  --ease: cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+
+/* ====================================================
+【サイト全体の設定】
+==================================================== */
+
+:root {
+  --font_base:
+  "Noto Sans JP",
+  "Hiragino Kaku Gothic ProN",
+  "Hiragino Sans",
+  Meiryo,
+  sans-serif;
+  --font_jp: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+  --font_en: "Noto Sans JP", "Helvetica Neue", Arial, sans-serif;
+  --font_weight: 400;
+  --font_size: #{rem(15)};
+  --line_height: 1.9;
+  --letter_spacing: .05em;
+  --header_height: 85px;
+}
+
+@media (max-width: $sp) {
+  :root {
+    --font_size: #{rem(14)};
+    --line_height: 1.85;
+    --header_height: 70px;
+  }
+}

@@ -1,0 +1,93 @@
+@use "../foundation/variables" as *;
+
+/*-----------------------------------------------------------
+Base
+-----------------------------------------------------------*/
+
+body {
+  background-color: var(--color_base);
+  color: var(--color_text);
+  font-family: var(--font_base);
+  font-size: var(--font_size);
+  font-weight: var(--font_weight);
+  letter-spacing: var(--letter_spacing);
+  line-height: var(--line_height);
+  position: relative;
+  z-index: 0;
+  // カンプは約物を詰めない組版のため、reset の palt を打ち消す
+  -webkit-font-feature-settings: normal;
+  font-feature-settings: normal;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font_jp);
+  font-weight: 700;
+  letter-spacing: .05em;
+  line-height: 1.5;
+}
+
+[lang="en"] {
+  font-family: var(--font_en);
+}
+
+img {
+  height: auto;
+}
+
+.link {
+  display: inline;
+  color: var(--color_link);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  word-break: break-all;
+
+  &[target="_blank"]::after {
+    content: "";
+    display: inline-block;
+    background-color: currentColor;
+    mask: url(../images/share/icon-out.svg) no-repeat center / contain;
+    width: 12px;
+    height: 10px;
+    margin-left: 5px;
+  }
+
+  @media (any-hover: hover) {
+    &:hover {
+      text-decoration: none;
+    }
+  }
+}
+
+.no-link {
+  pointer-events: none;
+}
+
+@media (min-width: #{$sp + 1}) {
+  a[href^="tel"] {
+    pointer-events: none;
+  }
+}
+
+:target {
+  scroll-margin-top: calc(var(--header_height) + 24px);
+}
+
+.container {
+  margin: 0 auto;
+  max-width: 1080px;
+  width: calc(100% - 80px);
+
+  &.wide {
+    max-width: 1280px;
+  }
+
+  &.narrow {
+    max-width: 920px;
+  }
+}
+
+@media (max-width: $sp) {
+  .container {
+    width: calc(100% - 40px);
+  }
+}

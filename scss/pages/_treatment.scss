@@ -1,0 +1,110 @@
+@use "../foundation/variables" as *;
+
+/*-----------------------------------------------------------
+診療案内
+-----------------------------------------------------------*/
+
+.page-treatment {
+  & .sec01 {
+    padding: 96px 0 120px;
+  }
+
+  & .sec01-item {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 72px;
+    align-items: center;
+
+    & + .sec01-item {
+      margin-top: 112px;
+    }
+
+    &.reverse .sec01-item-img {
+      order: 2;
+    }
+  }
+
+  & .sec01-item-img img {
+    width: 100%;
+    aspect-ratio: 504 / 400;
+    object-fit: cover;
+    border-radius: 20px;
+  }
+
+  & .sec01-item-ttl .ttl01-main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 16px;
+    margin-top: 10px;
+    font-size: rem(34);
+  }
+
+  & .sec01-item-txt {
+    margin-top: 18px;
+    color: var(--color_text_sub);
+    font-size: rem(15.5);
+    line-height: 1.85;
+  }
+
+  & .sec01-item .list-disc {
+    color: var(--color_text_sub);
+  }
+
+  & .sec01-item-meta {
+    margin-top: 22px;
+    color: var(--color_text_sub);
+    font-size: rem(14);
+    letter-spacing: 0;
+    line-height: 1.75;
+
+    & span {
+      display: inline-block;
+      margin-right: 1em;
+    }
+  }
+}
+
+@media (max-width: 1080px) {
+  .page-treatment .sec01-item {
+    gap: 48px;
+  }
+}
+
+@media (max-width: $sp) {
+  .page-treatment {
+    & .sec01 {
+      padding: 72px 0 80px;
+    }
+
+    & .sec01-item {
+      grid-template-columns: 1fr;
+      gap: 36px;
+
+      & + .sec01-item {
+        margin-top: 80px;
+      }
+
+      &.reverse .sec01-item-img {
+        order: 0;
+      }
+    }
+
+    & .sec01-item-img img {
+      border-radius: 18px;
+    }
+
+    & .sec01-item-ttl .ttl01-main {
+      font-size: rem(25);
+    }
+
+    & .sec01-item-txt {
+      margin-top: 16px;
+      font-size: rem(14);
+    }
+
+    & .sec01-item-meta {
+      font-size: rem(13);
+    }
+  }
+}

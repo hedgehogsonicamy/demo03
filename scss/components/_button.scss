@@ -1,0 +1,99 @@
+@use "../foundation/variables" as *;
+
+/*-----------------------------------------------------------
+ボタン
+-----------------------------------------------------------*/
+
+.btn-wrap {
+  margin-top: 48px;
+
+  &.center {
+    display: flex;
+    justify-content: center;
+  }
+}
+
+// 白地＋グリーン枠（「〜を見る」系）
+.btn-more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 178px;
+  min-height: 56px;
+  padding: 10px 36px;
+  border: 1px solid var(--color_primary);
+  border-radius: 999px;
+  background-color: var(--color_white);
+  color: var(--color_primary);
+  font-size: rem(15);
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  transition: background-color .3s, color .3s;
+
+  @media (any-hover: hover) {
+    &:hover {
+      background-color: var(--color_primary);
+      color: var(--color_white);
+    }
+  }
+}
+
+// グリーン塗り
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 10px 36px;
+  border: 1px solid var(--color_primary);
+  border-radius: 999px;
+  background-color: var(--color_primary);
+  color: var(--color_white);
+  font-size: rem(15);
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  transition: background-color .3s, color .3s, opacity .3s;
+
+  @media (any-hover: hover) {
+    &:hover {
+      background-color: var(--color_white);
+      color: var(--color_primary);
+    }
+  }
+
+  &:disabled {
+    opacity: .5;
+  }
+}
+
+// 自費診療バッジ
+.badge {
+  display: inline-block;
+  padding: 2px 14px;
+  border-radius: 999px;
+  background-color: var(--color_secondary);
+  color: var(--color_accent);
+  font-size: rem(12);
+  font-weight: 700;
+  letter-spacing: .05em;
+  line-height: 1.8;
+  vertical-align: middle;
+}
+
+@media (max-width: $sp) {
+  .btn-wrap {
+    margin-top: 36px;
+  }
+
+  .btn-more {
+    min-height: 52px;
+    font-size: rem(14);
+  }
+
+  .btn-primary {
+    min-height: 52px;
+    font-size: rem(14);
+  }
+}

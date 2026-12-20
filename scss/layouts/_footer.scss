@@ -1,0 +1,214 @@
+@use "../foundation/variables" as *;
+
+/*-----------------------------------------------------------
+CTA（ご予約・ご相談）
+-----------------------------------------------------------*/
+
+.cta {
+  padding: 52px 0;
+  background-color: var(--color_primary);
+  color: var(--color_white);
+}
+
+.cta-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.cta-ttl {
+  font-size: rem(30);
+  line-height: 1.5;
+}
+
+.cta-txt {
+  margin-top: 8px;
+  font-size: rem(16);
+  line-height: 1.7;
+}
+
+.cta-btns {
+  display: flex;
+  flex-shrink: 0;
+  gap: 16px;
+}
+
+.btn-cta-tel,
+.btn-cta-web {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 84px;
+  padding: 10px 34px;
+  border-radius: 16px;
+  color: var(--color_text);
+  line-height: 1.3;
+  transition: transform .3s var(--ease), box-shadow .3s;
+}
+
+.btn-cta-tel {
+  min-width: 238px;
+  background-color: var(--color_white);
+}
+
+.btn-cta-web {
+  min-width: 257px;
+  background-color: var(--color_secondary);
+
+  @media (any-hover: hover) {
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, .12);
+    }
+  }
+}
+
+.btn-cta-label {
+  font-size: rem(12);
+  letter-spacing: 0;
+}
+
+.btn-cta-tel .btn-cta-label {
+  color: var(--color_primary);
+}
+
+.btn-cta-main {
+  margin-top: 6px;
+  font-size: rem(24);
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+
+.btn-cta-tel .btn-cta-main {
+  color: var(--color_primary);
+}
+
+/*-----------------------------------------------------------
+Footer
+-----------------------------------------------------------*/
+
+.footer {
+  padding: 70px 0 36px;
+  background-color: var(--color_primary_dark);
+  color: var(--color_white);
+}
+
+.f-contents {
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.f-name {
+  font-size: rem(20);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.f-info {
+  margin-top: 22px;
+  color: rgba(255, 255, 255, .85);
+  font-size: rem(14);
+  font-style: normal;
+  line-height: 2;
+}
+
+.f-links {
+  display: grid;
+  grid-template-columns: 146px auto;
+  row-gap: 26px;
+  align-content: start;
+  padding-top: 6px;
+
+  & a {
+    font-size: rem(15);
+    line-height: 1.6;
+    color: rgba(255, 255, 255, .9);
+    transition: opacity .3s;
+
+    @media (any-hover: hover) {
+      &:hover {
+        opacity: .6;
+      }
+    }
+  }
+}
+
+.copyright {
+  margin-top: 70px;
+  color: rgba(255, 255, 255, .7);
+  font-size: rem(13);
+  letter-spacing: 0;
+  text-align: center;
+}
+
+@media (max-width: 1080px) {
+  .cta-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: $sp) {
+  .cta {
+    padding: 64px 0;
+  }
+
+  .cta-ttl {
+    font-size: rem(29);
+  }
+
+  .cta-txt {
+    font-size: rem(14);
+  }
+
+  .cta-inner {
+    gap: 30px;
+  }
+
+  .cta-btns {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .btn-cta-tel,
+  .btn-cta-web {
+    min-width: 0;
+    min-height: 84px;
+    padding: 10px 34px;
+  }
+
+  .footer {
+    padding: 64px 0 36px;
+  }
+
+  .f-contents {
+    flex-direction: column;
+    gap: 56px;
+  }
+
+  .f-name {
+    font-size: rem(19);
+  }
+
+  .f-info {
+    margin-top: 16px;
+    font-size: rem(13);
+  }
+
+  .f-links {
+    grid-template-columns: 148px auto;
+    row-gap: 22px;
+    padding-top: 0;
+
+    & a {
+      font-size: rem(14);
+    }
+  }
+
+  .copyright {
+    margin-top: 56px;
+    font-size: rem(12);
+  }
+}

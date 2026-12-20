@@ -1,0 +1,104 @@
+@use "../foundation/variables" as *;
+
+/*-----------------------------------------------------------
+カード（番号付き・写真付き）
+-----------------------------------------------------------*/
+
+// 白カード（01〜03 の番号付き）
+.card-num {
+  border-radius: 20px;
+  background-color: var(--color_white);
+  overflow: hidden;
+}
+
+.card-num-img img {
+  width: 100%;
+  aspect-ratio: 341 / 250;
+  object-fit: cover;
+}
+
+.card-num-body {
+  padding: 32px 30px 36px;
+}
+
+.card-num-no {
+  color: var(--color_accent);
+  font-size: rem(26);
+  font-weight: 700;
+  letter-spacing: .03em;
+  line-height: 1.3;
+}
+
+.card-num-ttl {
+  margin-top: 12px;
+  font-size: rem(20);
+}
+
+.card-num-txt {
+  margin-top: 14px;
+  color: var(--color_text_sub);
+  font-size: rem(14);
+  line-height: 1.9;
+}
+
+// こんな方へ ボックス
+.box-target {
+  margin-top: 30px;
+  padding: 30px 30px 28px;
+  border-radius: 20px;
+  background-color: var(--color_white);
+}
+
+.box-target-ttl {
+  font-size: rem(16);
+}
+
+.list-disc {
+  margin-top: 12px;
+  font-size: rem(14.5);
+  line-height: 1.8;
+
+  & li {
+    position: relative;
+    padding-left: 20px;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: calc(.9em - 2.5px);
+      left: 4px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background-color: currentColor;
+    }
+  }
+}
+
+@media (max-width: $sp) {
+  .card-num {
+    border-radius: 16px;
+  }
+
+  .card-num-body {
+    padding: 28px 24px 30px;
+  }
+
+  .card-num-no {
+    font-size: rem(24);
+  }
+
+  .card-num-ttl {
+    font-size: rem(18);
+  }
+
+  .box-target {
+    margin-top: 24px;
+    padding: 26px 24px 24px;
+    border-radius: 16px;
+  }
+
+  .list-disc {
+    font-size: rem(14);
+  }
+}

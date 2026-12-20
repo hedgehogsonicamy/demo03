@@ -1,0 +1,367 @@
+@use "../foundation/variables" as *;
+
+/*-----------------------------------------------------------
+Header
+-----------------------------------------------------------*/
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid var(--color_border);
+  background-color: var(--color_white);
+}
+
+.h-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  height: calc(var(--header_height) - 1px);
+  padding: 0 80px;
+}
+
+.h-logo a {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.h-logo-mark {
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+}
+
+.h-logo-txt {
+  display: flex;
+  flex-direction: column;
+}
+
+.h-logo-sub {
+  color: var(--color_text_sub);
+  font-size: rem(11);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+
+.h-logo-name {
+  margin-top: 2px;
+  font-size: rem(20);
+  font-weight: 700;
+  letter-spacing: .05em;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.h-right {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+.gnavi-links {
+  display: flex;
+  gap: 30px;
+
+  & a {
+    position: relative;
+    display: block;
+    padding: 8px 0;
+    font-size: rem(15);
+    line-height: 1.5;
+    white-space: nowrap;
+    transition: color .3s;
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 2px;
+      background-color: var(--color_primary);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .3s var(--ease);
+    }
+
+    &[aria-current="page"] {
+      color: var(--color_primary);
+      font-weight: 700;
+
+      &::after {
+        transform: scaleX(1);
+      }
+    }
+
+    @media (any-hover: hover) {
+      &:hover {
+        color: var(--color_primary);
+
+        &::after {
+          transform: scaleX(1);
+        }
+      }
+    }
+  }
+}
+
+.h-utility-btns {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+.h-tel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 165px;
+  height: 48px;
+  padding: 0 22px;
+  border: 1px solid var(--color_primary);
+  border-radius: 999px;
+  color: var(--color_primary);
+  line-height: 1.2;
+}
+
+.h-tel-label {
+  color: var(--color_text_sub);
+  font-size: rem(10);
+  letter-spacing: 0;
+}
+
+.h-tel-num {
+  font-size: rem(16);
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+
+.h-web {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 127px;
+  height: 56px;
+  border: 1px solid var(--color_primary);
+  border-radius: 999px;
+  background-color: var(--color_primary);
+  color: var(--color_white);
+  font-size: rem(16);
+  font-weight: 700;
+  transition: background-color .3s, color .3s;
+
+  @media (any-hover: hover) {
+    &:hover {
+      background-color: var(--color_white);
+      color: var(--color_primary);
+    }
+  }
+}
+
+// SP メニューボタン（SPカンプには無いが、回遊用に追加）
+.sp-menu-btn {
+  display: none;
+}
+
+.sp-navi-drawer {
+  display: none;
+}
+
+@media (max-width: 1240px) {
+  .h-inner {
+    padding: 0 32px;
+  }
+
+  .h-right,
+  .h-utility-btns {
+    gap: 20px;
+  }
+
+  .gnavi-links {
+    gap: 20px;
+  }
+}
+
+@media (max-width: 1080px) {
+  .gnavi {
+    display: none;
+  }
+
+  .sp-menu-btn {
+    display: flex;
+  }
+
+  .sp-navi-drawer {
+    display: block;
+  }
+}
+
+@media (max-width: 1080px) {
+  .sp-menu-btn {
+    position: relative;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background-color: var(--color_primary_light);
+    color: var(--color_primary);
+  }
+
+  .sp-menu-btn-line {
+    position: relative;
+    display: block;
+    width: 18px;
+    height: 12px;
+
+    & span {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      border-radius: 2px;
+      background-color: currentColor;
+      transition: transform .3s var(--ease), opacity .3s;
+
+      &:nth-child(1) { top: 0; }
+      &:nth-child(2) { top: 5px; }
+      &:nth-child(3) { top: 10px; }
+    }
+  }
+
+  .sp-menu-btn-txt {
+    font-size: rem(8);
+    font-weight: 700;
+    letter-spacing: 0;
+    line-height: 1;
+  }
+
+  .sp-menu-btn.is-open .sp-menu-btn-line span {
+    &:nth-child(1) { transform: translateY(5px) rotate(45deg); }
+    &:nth-child(2) { opacity: 0; }
+    &:nth-child(3) { transform: translateY(-5px) rotate(-45deg); }
+  }
+
+  .sp-navi-drawer {
+    position: fixed;
+    top: var(--header_height);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 99;
+    padding: 24px 20px 40px;
+    background-color: var(--color_base);
+    overflow-y: auto;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .3s, visibility .3s;
+
+    &.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+  }
+
+  .sp-navi-links {
+    border-top: 1px solid var(--color_border);
+
+    & a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 4px;
+      border-bottom: 1px solid var(--color_border);
+      font-size: rem(16);
+      font-weight: 700;
+
+      &::after {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-top: 2px solid var(--color_primary);
+        border-right: 2px solid var(--color_primary);
+        transform: rotate(45deg);
+      }
+
+      &[aria-current="page"] {
+        color: var(--color_primary);
+      }
+    }
+  }
+
+  .sp-navi-btns {
+    display: grid;
+    gap: 12px;
+    margin-top: 32px;
+  }
+
+  html.is-open {
+    overflow: hidden;
+  }
+}
+
+@media (max-width: $sp) {
+  .h-inner {
+    gap: 6px;
+    padding: 0 12px 0 14px;
+  }
+
+  .h-logo a {
+    gap: 8px;
+  }
+
+  .h-logo-mark {
+    width: 34px;
+    height: 34px;
+  }
+
+  .h-logo-sub {
+    font-size: rem(9);
+  }
+
+  .h-logo-name {
+    margin-top: 0;
+    font-size: rem(14);
+    letter-spacing: .03em;
+  }
+
+  .h-right,
+  .h-utility-btns {
+    gap: 6px;
+  }
+
+  .h-tel {
+    display: none;
+  }
+
+  .h-web {
+    width: 78px;
+    height: 40px;
+    font-size: rem(12);
+  }
+
+  .sp-menu-btn {
+    width: 40px;
+    height: 40px;
+    gap: 2px;
+  }
+}
+
+@media (max-width: 359px) {
+  .h-logo-sub {
+    display: none;
+  }
+
+  .h-logo-name {
+    font-size: rem(13);
+  }
+
+  .h-web {
+    width: 68px;
+  }
+}

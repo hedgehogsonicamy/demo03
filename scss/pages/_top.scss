@@ -1,0 +1,639 @@
+@use "../foundation/variables" as *;
+
+/*-----------------------------------------------------------
+TOP
+-----------------------------------------------------------*/
+
+// ---------- メインビジュアル ----------
+.hero {
+  position: relative;
+  height: 640px;
+  overflow: hidden;
+  background-color: var(--color_primary_light);
+}
+
+.hero-slides {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.5s ease;
+
+  &.is-active {
+    opacity: 1;
+  }
+
+  & img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 50%;
+  }
+}
+
+.hero-panel {
+  position: absolute;
+  left: max(72px, calc((100% - 1296px) / 2));
+  bottom: 95px;
+  z-index: 2;
+  width: 606px;
+  padding: 46px 52px 50px;
+  border-radius: 22px;
+  background-color: var(--color_white);
+}
+
+.hero-en {
+  color: var(--color_primary);
+  font-size: rem(13);
+  font-weight: 700;
+  letter-spacing: .3em;
+  line-height: 1.6;
+}
+
+.hero-ttl {
+  margin-top: 18px;
+  font-size: rem(44);
+  letter-spacing: .03em;
+  line-height: 1.45;
+}
+
+.hero-lead {
+  margin-top: 26px;
+  color: var(--color_text_sub);
+  font-size: rem(16);
+  line-height: 1.8;
+}
+
+.hero-controls {
+  position: absolute;
+  right: max(73px, calc((100% - 1294px) / 2));
+  bottom: 57px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 46px;
+  padding: 0 22px 0 16px;
+  border-radius: 999px;
+  background-color: var(--color_white);
+}
+
+.hero-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 30px;
+  color: var(--color_text_sub);
+  font-size: rem(14);
+  line-height: 1;
+}
+
+.hero-dots {
+  display: flex;
+  gap: 2px;
+
+  & button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+
+    &::before {
+      content: "";
+      width: 11px;
+      height: 11px;
+      border: 1.5px solid var(--color_primary);
+      border-radius: 50%;
+      transition: background-color .3s;
+    }
+
+    &[aria-current="true"]::before {
+      background-color: var(--color_primary);
+    }
+  }
+}
+
+.hero-pause {
+  margin-left: 12px;
+  font-size: rem(14);
+  letter-spacing: 0;
+  line-height: 1;
+}
+
+// ---------- 診療時間・お知らせ ----------
+.page-top {
+  & .sec01 {
+    position: relative;
+    z-index: 3;
+    margin-top: -55px;
+  }
+
+  & .sec01-card {
+    display: grid;
+    grid-template-columns: 505px 1fr;
+    gap: 65px;
+    padding: 52px 52px 44px;
+    border-radius: 24px;
+    background-color: var(--color_white);
+    box-shadow: 0 12px 32px rgba(51, 48, 43, .07);
+  }
+
+  & .sec01-ttl {
+    margin-bottom: 26px;
+  }
+
+  & .sec01-news-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+
+  & .sec01-news-more {
+    color: var(--color_primary);
+    font-size: rem(13);
+    text-decoration: underline;
+    text-underline-offset: .25em;
+
+    @media (any-hover: hover) {
+      &:hover {
+        text-decoration: none;
+      }
+    }
+  }
+}
+
+// お知らせリスト（TOP・お知らせ一覧で共通）
+.news-list li {
+  display: flex;
+  gap: 22px;
+  padding: 17px 2px;
+  border-bottom: 1px solid var(--color_border);
+  line-height: 1.7;
+}
+
+.news-list-date {
+  flex-shrink: 0;
+  color: var(--color_text_sub);
+  font-size: rem(14);
+  letter-spacing: 0;
+}
+
+.news-list-ttl {
+  font-size: rem(15);
+}
+
+.page-top {
+  // ---------- 3つの特長 ----------
+  & .sec02 {
+    padding: 108px 0 96px;
+  }
+
+  & .sec02-cards {
+    margin-top: 50px;
+    grid-gap: 28px;
+  }
+
+  // ---------- 診療案内 ----------
+  & .sec03 {
+    padding: 104px 0 88px;
+    background-color: var(--color_primary_light);
+  }
+
+  & .sec03-cards {
+    margin-top: 50px;
+    grid-gap: 24px;
+  }
+
+  & .sec03-card a {
+    display: block;
+    height: 100%;
+    padding: 30px 28px 32px;
+    border-radius: 20px;
+    background-color: var(--color_white);
+    transition: box-shadow .3s, transform .3s var(--ease);
+
+    @media (any-hover: hover) {
+      &:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 24px rgba(46, 125, 107, .12);
+      }
+    }
+  }
+
+  & .sec03-card-icon {
+    display: block;
+    width: 28px;
+    height: 28px;
+    background-color: var(--color_primary);
+    mask: url(../images/share/icon-tooth.svg) no-repeat center / contain;
+  }
+
+  & .sec03-card-ttl {
+    margin-top: 22px;
+    font-size: rem(18);
+  }
+
+  & .sec03-card-txt {
+    margin-top: 10px;
+    color: var(--color_text_sub);
+    font-size: rem(14);
+    line-height: 1.8;
+  }
+
+  // ---------- はじめての方へ ----------
+  & .sec04 {
+    padding: 96px 0;
+  }
+
+  & .sec04-box {
+    display: grid;
+    grid-template-columns: 1fr 479px;
+    gap: 56px;
+    align-items: center;
+    padding: 60px 64px;
+    border-radius: 28px;
+    background-color: var(--color_secondary);
+  }
+
+  & .sec04-ttl .ttl01-main {
+    margin-top: 10px;
+    font-size: rem(32);
+  }
+
+  & .sec04-txt {
+    margin-top: 18px;
+    color: var(--color_text_sub);
+    font-size: rem(15.5);
+    line-height: 1.9;
+  }
+
+  & .sec04 .btn-wrap {
+    margin-top: 30px;
+  }
+
+  & .sec04-steps {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 17px 16px;
+  }
+
+  & .sec04-step {
+    padding: 30px 26px 28px;
+    border-radius: 16px;
+    background-color: var(--color_white);
+  }
+
+  & .sec04-step-no {
+    color: var(--color_accent);
+    font-size: rem(12);
+    font-weight: 700;
+    letter-spacing: .15em;
+    line-height: 1.5;
+  }
+
+  & .sec04-step-ttl {
+    margin-top: 6px;
+    font-size: rem(17);
+    font-weight: 700;
+    line-height: 1.6;
+  }
+
+  // ---------- 院長メッセージ ----------
+  & .sec05 {
+    padding: 0 0 96px;
+  }
+
+  & .sec05-inner {
+    display: grid;
+    grid-template-columns: 480px 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  & .sec05-img img {
+    width: 100%;
+    aspect-ratio: 480 / 600;
+    object-fit: cover;
+    border-radius: 20px;
+  }
+
+  & .sec05-ttl .ttl01-main {
+    font-size: rem(34);
+  }
+
+  & .sec05-txt {
+    margin-top: 26px;
+    color: var(--color_text_sub);
+    font-size: rem(15.5);
+    line-height: 1.9;
+  }
+
+  // ---------- アクセス ----------
+  & .sec06 {
+    padding: 96px 0;
+    background-color: var(--color_primary_light);
+  }
+
+  & .sec06-inner {
+    display: grid;
+    grid-template-columns: 540px 1fr;
+    gap: 72px;
+    align-items: center;
+  }
+
+  & .sec06-map {
+    aspect-ratio: 540 / 400;
+  }
+
+  & .sec06-ttl .ttl01-main {
+    font-size: rem(36);
+  }
+
+  & .sec06-info {
+    margin-top: 22px;
+  }
+
+  & .sec06 .btn-wrap {
+    margin-top: 36px;
+  }
+}
+
+// 院長署名（TOP・医院紹介で共通）
+.director-sign {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.director-sign-role {
+  color: var(--color_text_sub);
+  font-size: rem(14);
+}
+
+.director-sign-name {
+  font-size: rem(19);
+  font-weight: 700;
+}
+
+// 地図（TOP・アクセスで共通）
+.map {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  background-color: #dcead9;
+
+  & img,
+  & iframe {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 0;
+  }
+}
+
+.map-label {
+  position: absolute;
+  left: 50%;
+  top: 66%;
+  transform: translateX(-50%);
+  color: var(--color_text_sub);
+  font-size: rem(15);
+  white-space: nowrap;
+}
+
+// 定義リスト（住所・電車など）
+.info-list {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  row-gap: 16px;
+  font-size: rem(15);
+  line-height: 1.8;
+
+  & dt {
+    font-weight: 700;
+  }
+}
+
+@media (max-width: 1240px) {
+  .page-top {
+    & .sec01-card {
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+    }
+
+    & .sec04-box {
+      grid-template-columns: 1fr;
+    }
+
+    & .sec05-inner,
+    & .sec06-inner {
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+    }
+  }
+}
+
+@media (max-width: 1080px) {
+  .page-top .sec03-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .page-top .sec02-cards {
+    grid-gap: 20px;
+  }
+}
+
+@media (max-width: $sp) {
+  .hero {
+    height: 520px;
+  }
+
+  .hero-slide img {
+    object-position: 62% 50%;
+  }
+
+  .hero-panel {
+    left: 20px;
+    right: 20px;
+    bottom: 85px;
+    width: auto;
+    padding: 34px 28px 32px;
+    border-radius: 18px;
+  }
+
+  .hero-en {
+    font-size: rem(11);
+    letter-spacing: .25em;
+  }
+
+  .hero-ttl {
+    margin-top: 12px;
+    font-size: rem(28);
+  }
+
+  .hero-lead {
+    margin-top: 16px;
+    font-size: rem(13.5);
+  }
+
+  .hero-controls {
+    right: 20px;
+    bottom: 25px;
+    height: 40px;
+    padding: 0 16px 0 10px;
+    gap: 2px;
+  }
+
+  .hero-dots button {
+    width: 24px;
+
+    &::before {
+      width: 9px;
+      height: 9px;
+    }
+  }
+
+  .hero-pause {
+    margin-left: 8px;
+    font-size: rem(12);
+  }
+
+  .page-top {
+    & .sec01 {
+      margin-top: 25px;
+    }
+
+    & .sec01-card {
+      grid-template-columns: 1fr;
+      gap: 40px;
+      padding: 34px 24px 28px;
+      border-radius: 20px;
+    }
+
+    & .sec01-ttl {
+      margin-bottom: 20px;
+    }
+
+    & .sec02 {
+      padding: 72px 0 64px;
+    }
+
+    & .sec02-cards {
+      margin-top: 36px;
+      grid-gap: 28px;
+    }
+
+    & .sec03 {
+      padding: 72px 0 64px;
+    }
+
+    & .sec03-cards {
+      margin-top: 36px;
+      grid-template-columns: 1fr;
+      grid-gap: 24px;
+    }
+
+    & .sec03-card a {
+      padding: 30px 28px;
+      border-radius: 16px;
+    }
+
+    & .sec03-card-ttl {
+      margin-top: 20px;
+    }
+
+    & .sec04 {
+      padding: 64px 0;
+    }
+
+    & .sec04-box {
+      gap: 32px;
+      padding: 44px 28px 36px;
+      border-radius: 24px;
+    }
+
+    & .sec04-ttl .ttl01-main {
+      font-size: rem(25);
+    }
+
+    & .sec04-txt {
+      font-size: rem(14);
+    }
+
+    & .sec04-steps {
+      gap: 16px;
+    }
+
+    & .sec04-step {
+      padding: 24px 20px;
+    }
+
+    & .sec04-step-no {
+      font-size: rem(11);
+    }
+
+    & .sec04-step-ttl {
+      font-size: rem(16);
+    }
+
+    & .sec05 {
+      padding: 0 0 64px;
+    }
+
+    & .sec05-inner,
+    & .sec06-inner {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    & .sec05-ttl .ttl01-main {
+      font-size: rem(25);
+    }
+
+    & .sec05-txt {
+      margin-top: 20px;
+      font-size: rem(14);
+    }
+
+    & .sec06 {
+      padding: 64px 0;
+    }
+
+    & .sec06-ttl .ttl01-main {
+      font-size: rem(28);
+    }
+  }
+
+  .news-list li {
+    gap: 20px;
+    padding: 16px 2px;
+  }
+
+  .news-list-date {
+    font-size: rem(13);
+  }
+
+  .news-list-ttl {
+    font-size: rem(14);
+  }
+
+  .map {
+    border-radius: 18px;
+  }
+
+  .map-label {
+    font-size: rem(12);
+  }
+
+  .info-list {
+    font-size: rem(14);
+  }
+}

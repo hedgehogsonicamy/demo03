@@ -1,0 +1,384 @@
+@use "../foundation/variables" as *;
+
+/*-----------------------------------------------------------
+アクセス・ご予約
+-----------------------------------------------------------*/
+
+.page-access {
+  // ---------- 医院情報 ----------
+  & .sec01 {
+    padding: 96px 0 100px;
+  }
+
+  & .sec01-inner {
+    display: grid;
+    grid-template-columns: 528px 1fr;
+    gap: 72px;
+    align-items: start;
+  }
+
+  & .sec01-map {
+    height: 480px;
+  }
+
+  & .sec01-ttl {
+    font-size: rem(30);
+  }
+
+  & .sec01-info {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    margin-top: 12px;
+    font-size: rem(15);
+    line-height: 1.8;
+
+    & dt,
+    & dd {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--color_border);
+    }
+
+    & dt {
+      font-weight: 700;
+    }
+
+    & a {
+      color: var(--color_primary);
+    }
+  }
+
+  & .sec01-hours {
+    margin-top: 96px;
+  }
+
+  & .sec01-hours-ttl {
+    margin-bottom: 30px;
+    font-size: rem(32);
+  }
+
+  // ---------- ご予約・お問い合わせ ----------
+  & .sec02 {
+    padding: 104px 0 56px;
+    background-color: var(--color_primary_light);
+  }
+
+  & .sec02-wrap {
+    max-width: 920px;
+    margin: 0 auto;
+  }
+
+  & .sec02-cards {
+    display: grid;
+    grid-template-columns: 407px 1fr;
+    gap: 24px;
+    margin-top: 44px;
+  }
+
+  & .sec02-card {
+    padding: 42px 40px 38px;
+    border-radius: 24px;
+    background-color: var(--color_white);
+
+    &.web {
+      background-color: var(--color_primary);
+      color: var(--color_white);
+    }
+  }
+
+  & .sec02-card-label {
+    color: var(--color_accent);
+    font-size: rem(14);
+    font-weight: 700;
+  }
+
+  & .sec02-card.web .sec02-card-label {
+    color: var(--color_white);
+  }
+
+  & .sec02-card-main {
+    margin-top: 14px;
+    font-size: rem(32);
+    font-weight: 700;
+    letter-spacing: .02em;
+    line-height: 1.4;
+  }
+
+  & .sec02-card-tel {
+    color: var(--color_primary);
+  }
+
+  & .sec02-card-txt {
+    margin-top: 14px;
+    color: var(--color_text_sub);
+    font-size: rem(15);
+  }
+
+  & .sec02-card-link {
+    display: inline-block;
+    margin-top: 14px;
+    color: var(--color_white);
+    font-size: rem(16);
+
+    @media (any-hover: hover) {
+      &:hover {
+        text-decoration: underline;
+        text-underline-offset: .2em;
+      }
+    }
+  }
+
+  // ---------- フォーム ----------
+  & .sec02-form {
+    margin-top: 40px;
+    padding: 64px 60px 52px;
+    border-radius: 24px;
+    background-color: var(--color_white);
+  }
+
+  & .sec02-form-ttl {
+    font-size: rem(26);
+  }
+
+  & .sec02-form-lead {
+    margin-top: 14px;
+    color: var(--color_text_sub);
+    font-size: rem(15);
+  }
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 32px;
+
+  & + .form-row {
+    margin-top: 28px;
+  }
+}
+
+.form-item.full {
+  grid-column: 1 / -1;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: rem(15);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.form-required {
+  margin-left: 8px;
+  color: var(--color_accent);
+  font-size: rem(12);
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+  display: block;
+  width: 100%;
+  height: 50px;
+  padding: 0 16px;
+  border: 1px solid var(--color_border);
+  border-radius: 6px;
+  background-color: var(--color_white);
+  font-size: rem(15);
+  letter-spacing: .02em;
+  transition: border-color .3s;
+
+  &::placeholder {
+    color: var(--color_text_sub);
+    opacity: .85;
+  }
+
+  &:focus {
+    border-color: var(--color_primary);
+    outline: 2px solid rgba(46, 125, 107, .2);
+    outline-offset: 0;
+  }
+}
+
+.form-select {
+  max-width: 258px;
+  height: 52px;
+  padding-right: 40px;
+  appearance: none;
+  background: var(--color_white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2333302b' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 12px center / 10px 7px;
+  color: var(--color_text_sub);
+
+  &.is-selected {
+    color: var(--color_text);
+  }
+}
+
+.form-textarea {
+  height: 150px;
+  padding: 14px 16px;
+  line-height: 1.7;
+}
+
+.form-agree {
+  margin-top: 36px;
+}
+
+.form-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: rem(15);
+  cursor: pointer;
+
+  & input {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    border: 1px solid var(--color_border);
+    border-radius: 4px;
+    background-color: var(--color_white);
+    appearance: none;
+    cursor: pointer;
+
+    &:checked {
+      border-color: var(--color_primary);
+      background: var(--color_primary) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 10'%3E%3Cpath d='M1 5l4 4 8-8' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") no-repeat center / 12px 9px;
+    }
+  }
+}
+
+.form-submit {
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
+
+  & .btn-primary {
+    min-width: 256px;
+    min-height: 64px;
+    font-size: rem(16);
+  }
+}
+
+@media (max-width: 1080px) {
+  .page-access {
+    & .sec01-inner {
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+    }
+
+    & .sec02-cards {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+}
+
+@media (max-width: $sp) {
+  .page-access {
+    & .sec01 {
+      padding: 64px 0 64px;
+    }
+
+    & .sec01-inner {
+      grid-template-columns: 1fr;
+      gap: 44px;
+    }
+
+    & .sec01-map {
+      height: auto;
+      aspect-ratio: 335 / 320;
+    }
+
+    & .sec01-ttl {
+      font-size: rem(29);
+    }
+
+    & .sec01-info {
+      font-size: rem(14);
+
+      & dt,
+      & dd {
+        padding: 18px 0;
+      }
+    }
+
+    & .sec01-hours {
+      margin-top: 72px;
+    }
+
+    & .sec01-hours-ttl {
+      margin-bottom: 26px;
+      font-size: rem(29);
+    }
+
+    & .sec02 {
+      padding: 72px 0 64px;
+    }
+
+    & .sec02-cards {
+      grid-template-columns: 1fr;
+      margin-top: 36px;
+    }
+
+    & .sec02-card {
+      padding: 40px 40px 38px;
+      border-radius: 20px;
+    }
+
+    & .sec02-card-label {
+      font-size: rem(13);
+    }
+
+    & .sec02-card-main {
+      font-size: rem(30);
+    }
+
+    & .sec02-card-txt {
+      font-size: rem(13.5);
+    }
+
+    & .sec02-card-link {
+      font-size: rem(14.5);
+    }
+
+    & .sec02-form {
+      margin-top: 40px;
+      padding: 44px 24px 36px;
+      border-radius: 20px;
+    }
+
+    & .sec02-form-ttl {
+      font-size: rem(24);
+    }
+
+    & .sec02-form-lead {
+      font-size: rem(14);
+    }
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 26px;
+    margin-top: 32px;
+
+    & + .form-row {
+      margin-top: 26px;
+    }
+  }
+
+  .form-label {
+    font-size: rem(14);
+  }
+
+  .form-select {
+    max-width: none;
+  }
+
+  .form-check {
+    font-size: rem(14);
+  }
+
+  .form-submit .btn-primary {
+    min-width: 256px;
+  }
+}

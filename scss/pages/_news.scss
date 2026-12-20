@@ -1,0 +1,40 @@
+@use "../foundation/variables" as *;
+
+/*-----------------------------------------------------------
+お知らせ一覧
+-----------------------------------------------------------*/
+
+.page-news {
+  & .sec01 {
+    padding: 96px 0 120px;
+  }
+
+  & .sec01-list {
+    padding: 24px 52px 40px;
+    border-radius: 24px;
+    background-color: var(--color_white);
+  }
+
+  & .news-list li {
+    padding: 24px 2px;
+  }
+}
+
+@media (max-width: $sp) {
+  .page-news {
+    & .sec01 {
+      padding: 56px 0 72px;
+    }
+
+    & .sec01-list {
+      padding: 12px 24px 24px;
+      border-radius: 20px;
+    }
+
+    & .news-list li {
+      flex-direction: column;
+      gap: 4px;
+      padding: 18px 2px;
+    }
+  }
+}

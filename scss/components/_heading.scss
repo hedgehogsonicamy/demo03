@@ -1,0 +1,53 @@
+@use "../foundation/variables" as *;
+
+/*-----------------------------------------------------------
+見出し
+-----------------------------------------------------------*/
+
+// 欧文ラベル＋和文見出し（セクション見出し）
+.ttl01 {
+  text-align: center;
+
+  &.left {
+    text-align: left;
+  }
+
+  &.accent .ttl01-en {
+    color: var(--color_accent);
+  }
+}
+
+.ttl01-en {
+  color: var(--color_primary);
+  font-size: rem(13);
+  font-weight: 700;
+  letter-spacing: .3em;
+  line-height: 1.6;
+}
+
+.ttl01-main {
+  margin-top: 4px;
+  font-size: rem(36);
+  line-height: 1.55;
+}
+
+// ボックス内の小見出し
+.ttl02 {
+  font-size: rem(20);
+  line-height: 1.5;
+}
+
+@media (max-width: $sp) {
+  .ttl01-en {
+    font-size: rem(11);
+  }
+
+  .ttl01-main {
+    margin-top: 2px;
+    font-size: rem(25);
+  }
+
+  .ttl02 {
+    font-size: rem(18);
+  }
+}
