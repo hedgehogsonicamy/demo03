@@ -364,6 +364,10 @@ img {
   .btn-wrap {
     margin-top: 36px;
   }
+  .btn-wrap.sp-center {
+    display: flex;
+    justify-content: center;
+  }
   .btn-more {
     min-height: 52px;
     font-size: 0.875rem;
@@ -1232,8 +1236,12 @@ Footer
 下層ページ見出し
 -----------------------------------------------------------*/
 .page-head {
-  padding: 52px 0 64px;
+  padding: 64px 0;
   background-color: var(--color_primary_light);
+}
+
+.breadcrumb {
+  padding: 18px 0;
 }
 
 .breadcrumb ol {
@@ -1259,10 +1267,6 @@ Footer
   .breadcrumb ol a:hover {
     text-decoration: none;
   }
-}
-
-.page-head-ttl {
-  margin-top: 36px;
 }
 
 .page-head-en {
@@ -1306,16 +1310,16 @@ Footer
 
 @media (max-width: 767px) {
   .page-head {
-    padding: 40px 0 44px;
+    padding: 44px 0;
+  }
+  .breadcrumb {
+    padding: 14px 0;
   }
   .breadcrumb ol {
     font-size: 0.75rem;
   }
   .breadcrumb ol li + li::before {
     margin: 0 10px;
-  }
-  .page-head-ttl {
-    margin-top: 40px;
   }
   .page-head-en {
     font-size: 0.75rem;
@@ -1721,18 +1725,29 @@ TOP
 }
 @media (max-width: 767px) {
   .hero {
-    height: 520px;
+    height: auto;
+    overflow: visible;
+    background-color: transparent;
+  }
+  .hero-slides {
+    position: relative;
+    inset: auto;
+    height: 360px;
+    overflow: hidden;
+    background-color: var(--color_primary_light);
   }
   .hero-slide img {
     object-position: 62% 50%;
   }
   .hero-panel {
-    left: 20px;
-    right: 20px;
-    bottom: 85px;
+    position: relative;
+    left: auto;
+    bottom: auto;
     width: auto;
+    margin: -56px 20px 0;
     padding: 34px 28px 32px;
     border-radius: 18px;
+    box-shadow: 0 12px 32px rgba(51, 48, 43, 0.07);
   }
   .hero-en {
     font-size: 0.6875rem;
@@ -1747,8 +1762,9 @@ TOP
     font-size: 0.84375rem;
   }
   .hero-controls {
+    top: 248px;
     right: 20px;
-    bottom: 25px;
+    bottom: auto;
     height: 40px;
     padding: 0 16px 0 10px;
     gap: 2px;
@@ -1788,15 +1804,14 @@ TOP
   }
   .page-top .sec03-cards {
     margin-top: 36px;
-    grid-template-columns: 1fr;
-    grid-gap: 24px;
+    grid-gap: 15px;
   }
   .page-top .sec03-card a {
-    padding: 30px 28px;
+    padding: 20px;
     border-radius: 16px;
   }
   .page-top .sec03-card-ttl {
-    margin-top: 20px;
+    margin-top: 10px;
   }
   .page-top .sec04 {
     padding: 64px 0;
@@ -1813,6 +1828,7 @@ TOP
     font-size: 0.875rem;
   }
   .page-top .sec04-steps {
+    grid-template-columns: 1fr;
     gap: 16px;
   }
   .page-top .sec04-step {
