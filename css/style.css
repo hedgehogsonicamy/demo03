@@ -1130,8 +1130,17 @@ Footer
   }
 }
 
-.copyright {
+.f-note {
   margin-top: 70px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.75rem;
+  letter-spacing: 0;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.copyright {
+  margin-top: 8px;
   color: rgba(255, 255, 255, 0.7);
   font-size: 0.8125rem;
   letter-spacing: 0;
@@ -1227,8 +1236,12 @@ Footer
   .f-links a {
     font-size: 0.875rem;
   }
-  .copyright {
+  .f-note {
     margin-top: 56px;
+    font-size: 0.6875rem;
+  }
+  .copyright {
+    margin-top: 6px;
     font-size: 0.75rem;
   }
 }
